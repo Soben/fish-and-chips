@@ -2,7 +2,7 @@
 
 This is a small website my daughter and I made together for fun. On the surface it's the homepage of a made-up American fish shop. Hidden behind it is the headquarters of a spy agency that uses the shop as its cover, complete with a secret sign-in page, a blinking security log and instructions for building real spy gear at home.
 
-The whole thing was vibe coded with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant, one idea at a time. She came up with the ideas (a fake dish called the Salmon Plupé, an agent named after an electric eel, a secret page called "banana"), I described them to Claude, and Claude wrote the code. Neither of us wrote any of it by hand. Nothing here is meant to be serious, polished or secure.
+It was vibe coded with [Claude Code](https://claude.com/claude-code), Anthropic's AI coding assistant, one idea at a time. Nothing here is meant to be serious, polished or secure.
 
 You can see it live at **https://fish-shop.surge.sh**.
 
