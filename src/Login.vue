@@ -4,8 +4,9 @@ import { ref } from 'vue'
 // `check(password, username)` returns true to let the person in.
 // With no `check`, every sign-in fails. That is the /admin decoy.
 // `hint` replaces the error message from the 3rd failed try on. /admin uses it to point at /banana.
+// `forgotHints` are shown one at a time when "Forgot your password?" is clicked. /banana uses them.
 // Nothing typed here is sent or stored.
-const props = defineProps({ check: Function, hint: String })
+const props = defineProps({ check: Function, hint: String, forgotHints: Array })
 const emit = defineEmits(['success'])
 
 const username = ref('')
@@ -13,6 +14,14 @@ const password = ref('')
 const error = ref('')
 const busy = ref(false)
 const failures = ref(0)
+
+let forgotCount = 0
+function forgot() {
+  const hints = props.forgotHints
+  error.value = hints?.length
+    ? hints[forgotCount++ % hints.length]
+    : 'Password reset is turned off. Contact the shop manager.'
+}
 
 async function submit() {
   busy.value = true
@@ -42,7 +51,7 @@ async function submit() {
 
       <div class="row">
         <label class="keep"><input type="checkbox" /> Keep me signed in</label>
-        <a href="#" @click.prevent="error = 'Password reset is turned off. Contact the shop manager.'">Forgot your password?</a>
+        <a href="#" @click.prevent="forgot">Forgot your password?</a>
       </div>
 
       <button type="submit" :disabled="busy">{{ busy ? 'Signing in…' : 'Sign in' }}</button>

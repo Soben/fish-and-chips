@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 
-// The Director's tab. Only HADDOCK sees it (see DIRECTOR in Agency.vue).
+// The Director's tab. Only SALMON sees it (see DIRECTOR in Agency.vue).
 defineProps({
   threat: String,
   autoThreat: Boolean,
@@ -14,7 +14,7 @@ const LEVELS = ['LOW', 'GUARDED', 'ELEVATED', 'HIGH']
 // Edit the secret menu here. Only the Director can see it.
 const SECRET_MENU = [
   { name: 'The Kraken Basket', desc: 'Every fish on the menu in one basket, for one very hungry agent', price: '$19.99' },
-  { name: 'Electric Eel & Grouper Combo', desc: 'One of each, named after our two best agents. Comes with a little zap', price: '$15.99' },
+  { name: 'Eel & Grouper Combo', desc: 'One of each, named after our two best agents', price: '$15.99' },
   { name: 'Code Red Chowder', desc: 'Extra spicy. You have to order it in code', price: '$6.49' },
   { name: 'Double Agent Plupé', desc: 'Twice the Salmon Plupé for the same price', price: '$2.99' },
   { name: 'Invisible Fries', desc: 'You can’t see them, but they’re there', price: '$0.00' },

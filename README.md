@@ -25,7 +25,7 @@ The Staff login link goes to `/admin`, a sign-in page that looks real and turns 
 
 The real sign-in lives at `/banana`, and nothing on the site links to it. It looks exactly like the decoy until an agent signs in with a valid code name and password. Then the screen plays a short startup sequence ("Disabling fryer camouflage...") and opens the headquarters of the **B.A.T.T.E.R. Intelligence Division**: a green, glowing, old-computer-style dashboard with a spinning radar.
 
-There are two field agents, **ELECTRICEEL** and **GROUPER**, and one Director, **HADDOCK**. The agents share a password, and the Director has a separate one. Both passwords are in a comment near the top of `src/Agency.vue`.
+There are two field agents, **EEL** and **GROUPER**, and one Director, **SALMON** (named after the Salmon Plupé on the menu, whose description says to ask for it by name). The agents share a password, and the Director has a separate one. Both passwords are in a comment near the top of `src/Agency.vue`.
 
 The left side of the dashboard shows the threat level, how many agents are in the field, a running count of intercepted messages and the status of the fish shop out front. The shop's status follows the threat level, so it's open as usual at Low or Guarded, on limited hours at Elevated and closed at High.
 
@@ -33,9 +33,27 @@ The main panel has these tabs:
 
 - **Security Log** scrolls a made-up stream of agency activity: agents checking in from the bike shed, blocked hackers, unusual teacher activity in the library and warnings that the lunch bell is about to ring.
 - **Gadget Lab** has step-by-step instructions for six gadgets you can build at home from household stuff (see below).
-- **Command** only shows up for HADDOCK. The Director can see where each agent was last spotted, set the threat level by hand, post a message to the Security Log and read the shop's secret menu (the Kraken Basket, Code Red Chowder, Invisible Fries and a few others).
+- **Command** only shows up for SALMON. The Director can see where each agent was last spotted, set the threat level by hand, post a message to the Security Log and read the shop's secret menu (the Kraken Basket, Code Red Chowder, Invisible Fries and a few others).
 
 The Director's messages only appear on the Director's own screen, since the site has no server behind it to pass them along to other agents.
+
+### Clues for agents
+
+The site leaves a trail of clues for kids who need help finding their way in. Some are on the page and some only show up for kids curious enough to open the browser's developer tools.
+
+On the page:
+
+- The **Banana Fritter** on the menu points to `/banana`, and hovering over it says "Try it after the slash."
+- Hovering over the **Salmon Plupé** says "The Director's favorite."
+- After three failed tries on the fake `/admin` sign-in, the error message suggests going bananas.
+- On the real sign-in at `/banana`, each click on "Forgot your password?" gives a hint, first for the agents and then for the Director.
+- Once agents are inside, the Security Log now and then passes along rumors about the Director.
+
+In the developer tools:
+
+- The **Console** greets visitors on every page and invites them to type `hint()`. Each time they do, they get the next of five hints, in order: where the secret page is, the agent code names, the agent password, the Director's code name and the Director's password.
+- The **Elements** panel shows a note to staff hidden in the page ("The fritter knows where") and a `data-clue` label on the two menu items that matter.
+- The site's `robots.txt` file, the list that tells search engines which pages to skip, tells them to skip `/banana`.
 
 ### The Gadget Lab
 
@@ -90,6 +108,8 @@ Most of what you'd want to change sits in a list near the top of a file, with a 
 | The gadgets | the `GEAR` list in `src/GearLab.vue` |
 | The secret menu | the `SECRET_MENU` list in `src/CommandCenter.vue` |
 | The banana hint on `/admin` | `ADMIN_HINT` in `src/main.js` |
+| The Console greetings and `hint()` hints | `src/clues.js` |
+| The "Forgot your password?" hints | `FORGOT_HINTS` in `src/Agency.vue` |
 | The address of the secret page | `SECRET_PATH` in `src/main.js` |
 
 ## How the files fit together
@@ -103,6 +123,8 @@ src/Login.vue          The sign-in form (used by both /admin and /banana)
 src/Agency.vue         The agency dashboard, agents, passwords and Security Log
 src/GearLab.vue        The Gadget Lab and the decoder
 src/CommandCenter.vue  The Director's Command tab and secret menu
+src/clues.js           The Console greetings and hint() hints
+public/robots.txt      One more clue, for search engines and snoops
 ```
 
 The site is built with [Vue](https://vuejs.org) and [Vite](https://vite.dev). It doesn't use a router or a database, since three pages didn't call for either.

@@ -2,6 +2,7 @@ import { createApp } from 'vue'
 import Shop from './Shop.vue'
 import Agency from './Agency.vue'
 import Login from './Login.vue'
+import { showClues } from './clues.js'
 
 // The secret page. Change this to move the spy login to a different URL.
 const SECRET_PATH = '/banana'
@@ -15,6 +16,13 @@ if (path === SECRET_PATH || path === '/admin') document.title = 'Sign In'
 // After 3 failed tries it shows this hint about the real page.
 const ADMIN_HINT = 'Still locked out? You might be at the wrong door. Real agents go bananas.'
 
-if (path === SECRET_PATH) createApp(Agency).mount('#app')
-else if (path === '/admin') createApp(Login, { hint: ADMIN_HINT }).mount('#app')
-else createApp(Shop).mount('#app')
+if (path === SECRET_PATH) {
+  createApp(Agency).mount('#app')
+  showClues('secret')
+} else if (path === '/admin') {
+  createApp(Login, { hint: ADMIN_HINT }).mount('#app')
+  showClues('admin')
+} else {
+  createApp(Shop).mount('#app')
+  showClues('shop')
+}

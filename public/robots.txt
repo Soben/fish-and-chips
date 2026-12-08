@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /banana
+
+# Nothing to see here, agent. Definitely do not go to /banana.

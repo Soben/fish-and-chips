@@ -7,11 +7,12 @@ const menu = [
   { name: 'Fish Sandwich', desc: 'Crispy cod on a toasted bun with lettuce and tartar sauce', price: '$10.49' },
   { name: 'Clam Strips', desc: 'New England style, with tartar sauce and lemon', price: '$11.99' },
   { name: 'Clam Chowder', desc: 'Creamy New England chowder, with oyster crackers', price: '$5.99' },
-  { name: 'Salmon Plupé', desc: 'A house specialty. Ask for it by name', price: '$2.99' },
+  // `tip` shows when you hover. `clue` is a hidden note for kids who look in the developer tools.
+  { name: 'Salmon Plupé', desc: 'A house specialty. Ask for it by name', price: '$2.99', tip: 'The Director’s favorite', clue: 'director' },
   { name: 'Hush Puppies', desc: 'Six fried cornbread bites', price: '$4.99' },
   { name: 'Coleslaw', desc: 'Creamy and crunchy', price: '$3.49' },
   // The clue to the secret page at /banana. Agents type the name into the address bar.
-  { name: 'Banana Fritter', desc: 'Agents know where to find this one', price: '$3.49' },
+  { name: 'Banana Fritter', desc: 'Agents know where to find this one', price: '$3.49', tip: 'Try it after the slash', clue: '/banana' },
 ]
 </script>
 
@@ -26,7 +27,7 @@ const menu = [
     <main class="board">
       <h2>Menu</h2>
       <ul>
-        <li v-for="item in menu" :key="item.name">
+        <li v-for="item in menu" :key="item.name" :title="item.tip" :data-clue="item.clue">
           <div>
             <strong>{{ item.name }}</strong>
             <span>{{ item.desc }}</span>

@@ -9,17 +9,23 @@ const AGENCY = 'B.A.T.T.E.R. INTELLIGENCE DIVISION'
 // SHA-256 of the passwords (lowercase).
 // To change one, run:  printf %s 'newpassword' | shasum -a 256
 // and paste the output here.
-// Agents' password: spyclub
+// Agents' password: chips
 // ponytail: the check runs in the browser, so a person who reads the page source can get past it. Fine for a lunchtime spy ring; do not protect real secrets with it.
-const PASSWORD_HASH = '788e0f1335544577249f80b3407f9813ed342640f5c1ab07546ce64fc20a902d'
-// Director's password: spyclubadmin
-const DIRECTOR_PASSWORD_HASH = '439341ff783a41f751d8af4fae3bbebd4a5025fc6094a570b9ba7282c32647f7'
+const PASSWORD_HASH = 'd9705d8ee25f3f783a0c0a5e4b15bd7f6279dcfe11fa053504b2c14c5fb2a8b9'
+// Director's password: plupe (accents don't matter, so plupé works too)
+const DIRECTOR_PASSWORD_HASH = 'f1a248794437d3e9899c8942c0b099cfb663612e691939c982a781cf08ce747f'
 
 // The field agents. They appear in the Security Log and can sign in.
-const AGENTS = ['ELECTRICEEL', 'GROUPER']
+const AGENTS = ['EEL', 'GROUPER']
 // The Director can also sign in, and gets the extra COMMAND tab.
-const DIRECTOR = 'HADDOCK'
+const DIRECTOR = 'SALMON' // after the Salmon Plupé on the menu
 const canSignIn = name => AGENTS.includes(name) || name === DIRECTOR
+
+// Shown one at a time when someone clicks "Forgot your password?" on /banana.
+const FORGOT_HINTS = [
+  'Agent password hint: it comes with fish at this restaurant.',
+  'Director hint: your code name and password are both in the house specialty.',
+]
 
 // 'login' -> 'boot' -> 'dash'
 const saved = sessionStorage.getItem('agent') || ''
@@ -31,14 +37,15 @@ const tab = ref('log') // 'log', 'gear' or 'command'
 
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 
-// Only AGENTS and DIRECTOR can sign in. Case doesn't matter.
+// Only AGENTS and DIRECTOR can sign in. Case and accents don't matter.
 // The agents share one password. The Director has their own.
-const codeName = username => username.trim().toUpperCase()
+const plain = text => text.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+const codeName = username => plain(username).toUpperCase()
 
 async function checkLogin(password, username) {
   const name = codeName(username)
   if (!canSignIn(name)) return false
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password.trim().toLowerCase()))
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(plain(password).toLowerCase()))
   const hash = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('')
   return hash === (name === DIRECTOR ? DIRECTOR_PASSWORD_HASH : PASSWORD_HASH)
 }
@@ -91,6 +98,9 @@ const EVENTS = [
   ['WARN', () => `Signal interference on channel ${num(1, 99)}`],
   ['ALERT', () => `Unknown device scanning port ${num(1000, 65535)}`],
   ['ALERT', () => `Lunch bell in ${num(2, 15)} minutes. Agents to positions.`],
+  // Clues about the Director's account
+  ['INFO', () => 'Rumor: the Director orders the house specialty every day'],
+  ['INFO', () => 'Intercepted note from the kitchen: "Ask for it by name"'],
 ]
 
 const logs = ref([])
@@ -150,7 +160,7 @@ onUnmounted(() => timers.forEach(clearTimeout))
 
 <template>
   <!-- Looks like a boring shop admin login, same as the /admin decoy -->
-  <Login v-if="stage === 'login'" :check="checkLogin" @success="onSuccess" />
+  <Login v-if="stage === 'login'" :check="checkLogin" :forgot-hints="FORGOT_HINTS" @success="onSuccess" />
 
   <div v-else class="hq">
     <div v-if="stage === 'boot'" class="boot">
