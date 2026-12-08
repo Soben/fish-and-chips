@@ -32,7 +32,7 @@ async function submit() {
 <template>
   <div class="page">
     <form class="card" @submit.prevent="submit">
-      <img class="logo" src="/logo.png" alt="Fish &amp; Chips" />
+      <img class="logo" src="/logo.svg" alt="Fish &amp; Chips" />
 
       <label for="username">Username or Email</label>
       <input id="username" v-model="username" autocomplete="off" autofocus required />

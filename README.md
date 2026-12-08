@@ -96,7 +96,7 @@ Most of what you'd want to change sits in a list near the top of a file, with a 
 
 ```
 index.html             The page shell that loads everything else
-public/logo.png        The shop logo
+public/logo.svg        The shop sign (a placeholder for now)
 src/main.js            Picks which page to show based on the address
 src/Shop.vue           The homepage and menu
 src/Login.vue          The sign-in form (used by both /admin and /banana)

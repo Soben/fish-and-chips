@@ -18,7 +18,7 @@ const menu = [
 <template>
   <div class="shop">
     <header>
-      <img class="logo" src="/logo.png" alt="Shop logo" />
+      <img class="logo" src="/logo.svg" alt="Shop logo" />
       <h1>Fish &amp; Chips</h1>
       <p class="tagline">Freshly fried every lunchtime</p>
     </header>
