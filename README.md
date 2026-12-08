@@ -48,11 +48,16 @@ On the page:
 - After three failed tries on the fake `/admin` sign-in, the error message suggests going bananas.
 - On the real sign-in at `/banana`, each click on "Forgot your password?" gives a hint, first for the agents and then for the Director.
 - Once agents are inside, the Security Log now and then passes along rumors about the Director.
+- Clicking the shop sign three times makes it wiggle and changes the tagline to "Agents know where to find the fritter."
+- Switching to a different browser tab changes the homepage's tab title to "Psst... go bananas."
+- The homepage footer has a line of invisible ink. Selecting all the text on the page (Ctrl+A, or Command+A on a Mac) makes it show up.
 
 In the developer tools:
 
 - The **Console** greets visitors on every page and invites them to type `hint()`. Each time they do, they get the next of five hints, in order: where the secret page is, the agent code names, the agent password, the Director's code name and the Director's password.
 - The **Elements** panel shows a note to staff hidden in the page ("The fritter knows where") and a `data-clue` label on the two menu items that matter.
+- The **Application** panel has a memo saved under Local Storage, named `batter-memo`.
+- The **Network** panel shows every page quietly loading `top-secret.txt`. Opening it gives away everything in plain words: the secret page, the code names and both passwords.
 - The site's `robots.txt` file, the list that tells search engines which pages to skip, tells them to skip `/banana`.
 
 ### The Gadget Lab
@@ -109,6 +114,7 @@ Most of what you'd want to change sits in a list near the top of a file, with a 
 | The secret menu | the `SECRET_MENU` list in `src/CommandCenter.vue` |
 | The banana hint on `/admin` | `ADMIN_HINT` in `src/main.js` |
 | The Console greetings and `hint()` hints | `src/clues.js` |
+| The top-secret file | `public/top-secret.txt` (update it if you change a name or password) |
 | The "Forgot your password?" hints | `FORGOT_HINTS` in `src/Agency.vue` |
 | The address of the secret page | `SECRET_PATH` in `src/main.js` |
 
@@ -125,6 +131,7 @@ src/GearLab.vue        The Gadget Lab and the decoder
 src/CommandCenter.vue  The Director's Command tab and secret menu
 src/clues.js           The Console greetings and hint() hints
 public/robots.txt      One more clue, for search engines and snoops
+public/top-secret.txt  The top-secret file with every name and password
 ```
 
 The site is built with [Vue](https://vuejs.org) and [Vite](https://vite.dev). It doesn't use a router or a database, since three pages didn't call for either.

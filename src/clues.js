@@ -1,5 +1,7 @@
-// Clues for curious kids who open the browser's developer tools (Console tab).
-// Each page prints a greeting, and typing hint() gives the next hint in order.
+// Clues for curious kids who open the browser's developer tools.
+// Console tab: each page prints a greeting, and typing hint() gives the next hint in order.
+// Application tab: a memo saved in Local Storage.
+// Network tab: the page quietly loads /top-secret.txt, which lists every name and password.
 
 // Edit the hints here. They go from the secret page, to the agent sign-in, to the Director's.
 const HINTS = [
@@ -23,6 +25,11 @@ export function showClues(page) {
   console.log('%cB.A.T.T.E.R. INTELLIGENCE DIVISION', TITLE)
   console.log('%c' + GREETINGS[page], TEXT)
   console.log('%cStuck? Type hint() and press Enter.', TEXT)
+
+  try {
+    localStorage.setItem('batter-memo', 'Agents report to /banana. Do not tell the customers.')
+  } catch {}
+  fetch('/top-secret.txt', { cache: 'no-store' }).catch(() => {})
 
   let next = 0
   window.hint = () => {

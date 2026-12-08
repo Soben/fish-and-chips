@@ -1,4 +1,16 @@
 <script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
+
+// Clue: click the sign 3 times and the tagline changes.
+const signClicks = ref(0)
+
+// Clue: the browser tab's title changes while you're looking at a different tab.
+function onTabChange() {
+  document.title = document.hidden ? 'Psst... go bananas' : 'Fish & Chips'
+}
+onMounted(() => document.addEventListener('visibilitychange', onTabChange))
+onUnmounted(() => document.removeEventListener('visibilitychange', onTabChange))
+
 // Edit the menu here.
 const menu = [
   { name: 'Fish & Chips', desc: 'Beer-battered Atlantic cod with fries and coleslaw', price: '$14.99' },
@@ -19,9 +31,9 @@ const menu = [
 <template>
   <div class="shop">
     <header>
-      <img class="logo" src="/logo.svg" alt="Shop logo" />
+      <img class="logo" :class="{ wiggle: signClicks >= 3 }" src="/logo.svg" alt="Shop logo" @click="signClicks++" />
       <h1>Fish &amp; Chips</h1>
-      <p class="tagline">Freshly fried every lunchtime</p>
+      <p class="tagline">{{ signClicks >= 3 ? 'Agents know where to find the fritter' : 'Freshly fried every lunchtime' }}</p>
     </header>
 
     <main class="board">
@@ -41,6 +53,8 @@ const menu = [
       Open lunchtimes. Cash, smiles and trading cards accepted.
       <!-- Goes to the /admin decoy, which turns down every sign-in -->
       <a class="staff" href="/admin">Staff login</a>
+      <!-- Clue: invisible until someone selects all the text on the page -->
+      <span class="invisible-ink" aria-hidden="true">Agents: the back office is at /banana</span>
     </footer>
   </div>
 </template>
@@ -117,4 +131,14 @@ footer {
   opacity: 0.7;
 }
 .staff:hover { opacity: 1; }
+.invisible-ink { display: block; margin-top: 0.5rem; color: transparent; }
+.invisible-ink::selection { color: #c8102e; background: #ffd23f; }
+.wiggle { animation: wiggle 0.6s ease-in-out 2; }
+@keyframes wiggle {
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wiggle { animation: none; }
+}
 </style>
