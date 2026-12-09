@@ -57,7 +57,7 @@ In the developer tools:
 - The **Console** greets visitors on every page and invites them to type `hint()`. Each time they do, they get the next of five hints, in order: where the secret page is, the agent code names, the agent password, the Director's code name and the Director's password.
 - The **Elements** panel shows a note to staff hidden in the page ("The fritter knows where") and a `data-clue` label on the two menu items that matter.
 - The **Application** panel has a memo saved under Local Storage, named `batter-memo`.
-- The **Network** panel shows every page quietly loading `top-secret.txt`. Opening it gives away everything in plain words: the secret page, the code names and both passwords.
+- The **Network** panel shows every page quietly loading `top-secret.txt`. Opening it gives away almost everything in plain words: the secret page, the code names and the agent password. The Director's password stays classified.
 - The site's `robots.txt` file, the list that tells search engines which pages to skip, tells them to skip `/banana`.
 
 ### The Gadget Lab
@@ -131,7 +131,7 @@ src/GearLab.vue        The Gadget Lab and the decoder
 src/CommandCenter.vue  The Director's Command tab and secret menu
 src/clues.js           The Console greetings and hint() hints
 public/robots.txt      One more clue, for search engines and snoops
-public/top-secret.txt  The top-secret file with every name and password
+public/top-secret.txt  The top-secret file with the names and agent password
 ```
 
 The site is built with [Vue](https://vuejs.org) and [Vite](https://vite.dev). It doesn't use a router or a database, since three pages didn't call for either.

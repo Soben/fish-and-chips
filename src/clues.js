@@ -1,7 +1,7 @@
 // Clues for curious kids who open the browser's developer tools.
 // Console tab: each page prints a greeting, and typing hint() gives the next hint in order.
 // Application tab: a memo saved in Local Storage.
-// Network tab: the page quietly loads /top-secret.txt, which lists every name and password.
+// Network tab: the page quietly loads /top-secret.txt, which lists the names and the agent password.
 
 // Edit the hints here. They go from the secret page, to the agent sign-in, to the Director's.
 const HINTS = [
